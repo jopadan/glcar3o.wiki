@@ -1,1 +1,1 @@
-[[3O|3O 3D Object model format]] [[CAR|CAR CARacter animation model format]] Home
+[[3O|3O 3D Object Model Format Reference]] [[CAR|CAR CARacter Animation Model Format Reference]] Home
