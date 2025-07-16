@@ -1,6 +1,45 @@
 [[3O|3O 3D Object Model Format Reference]] [[CAR|CAR CARacter Animation Model Format Reference]] Home
 
 ```c
+enum format
+{
+        CHASM_FORMAT_NONE = 0 << 0,
+        CHASM_FORMAT_3O   = 1 << 0,
+        CHASM_FORMAT_CAR  = CHASM_FORMAT_3O + 1 << 1,
+};
+
+typedef struct anim_info
+{
+        size_t start;
+        size_t count;
+} anim_info;
+
+typedef struct model
+{
+        /* raw file data */
+        u8*              data;
+        /* pointer to header */
+        c3o_header*       c3o;
+        car_header*       car;
+        /* pointer to post header suffix tail */
+        u8*             tdata;
+        i16x3*    anim_frames;
+        /* content description */
+        size_t    frame_count;
+        enum format       fmt;
+        size_t            len;
+        char         name[32];
+        GLsizei            th;
+        GLsizei            tw;
+        GLsizei          tdim;
+        palette*          pal;
+        u8x4*           trgba;
+        anim_info   anims[20];
+        size_t     anim_count;
+        size_t   anim_current;
+        size_t anim_frame_idx;
+} model;
+
 enum format csm_model_format(const u8* buf, size_t len) 
 {                       
         size_t       hdr_len = sizeof(c3o_header); 
