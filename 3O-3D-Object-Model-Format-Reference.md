@@ -1,4 +1,4 @@
-3O [[CAR|CAR CARacter Animation Model Format Reference]] [[Home]]
+3O [[CAR]] [[Home]]
 ```c
 #pragma pack(push,1)
 typedef struct {
