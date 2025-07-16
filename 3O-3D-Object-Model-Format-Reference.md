@@ -1,0 +1,25 @@
+```c
+#pragma pack(push,1)
+typedef struct {
+    u16    vi[4];
+    u16 uv[4][2];
+    u16     next;
+    u16  distant;
+    u8     group;
+    u8     flags;
+    u8    uv_off;
+} face;
+
+typedef struct
+{
+	face   faces[400];
+	i16x3  overt[256];
+	i16x3  rvert[256];
+	i16x3 shvert[256];
+	i16x2 scvert[256];
+	u16        vcount;
+	u16        fcount;
+	u16            th;
+} c3o_header;
+#pragma pack(pop,1)
+```
