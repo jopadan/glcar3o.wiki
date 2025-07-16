@@ -1,4 +1,4 @@
-[[3O|3O 3D Object Model Format Reference]] CAR [[Home]]
+[[3O]] CAR [[Home]]
 
 ```c
 #pragma pack(push,1)
