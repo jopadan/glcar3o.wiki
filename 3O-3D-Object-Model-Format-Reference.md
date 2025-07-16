@@ -39,4 +39,19 @@ typedef struct
 	u16            th;
 } c3o_header;
 #pragma pack(pop,1)
+
+case CHASM_FORMAT_3O:
+{
+        dst.car         = (car_header*)NULL;
+        dst.c3o         = (c3o_header*)dst.data;
+        dst.tw          = 64;
+        dst.th          = dst.c3o->th;
+        dst.tdim        = dst.th * dst.tw;
+        dst.tdata       = dst.data + sizeof(c3o_header);
+        dst.pal         = settings.pal;
+        dst.trgba       = tpal2rgba(dst.tdata, dst.tdim, dst.pal);
+        dst.anim_frames = (i16x3*)(dst.tdata + dst.tdim);
+        break;
+}
+
 ```
