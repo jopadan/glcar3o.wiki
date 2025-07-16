@@ -23,6 +23,31 @@ enum format csm_model_format(const u8* buf, size_t len)
         }
         return CHASM_FORMAT_NONE;
 }
+
+size_t acc(u16* src, size_t cnt, size_t init)
+{
+        for(size_t i = 0; i < cnt; i++)
+                init += src[i];
+        return init;    
+}                       
+
+u8x4* tpal2rgba(u8* buf, size_t len, palette* pal)
+{               
+        if(buf == NULL || pal == NULL || len <= 0) return NULL;
+
+        u8x4* dst = (u8x4*)calloc(sizeof(u8x4), len);
+        for(size_t i = 0; i < len; i++)
+        {       
+                const size_t
+                idx      =     buf[i];
+                dst[i].r =  (*pal)[idx].r;
+                dst[i].g =  (*pal)[idx].g;
+                dst[i].b =  (*pal)[idx].b;
+                dst[i].a = ((*pal)[idx].r == 4 && (*pal)[idx].g == 4 && (*pal)[idx].b == 4) ? 0 : 255;
+        }
+        return dst;
+}
+
 size_t csm_model_car_frame_count(car_header* hdr)
 {
         size_t dst = acc(hdr->anims.model, 20, 0);
