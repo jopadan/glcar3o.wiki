@@ -7,7 +7,7 @@ typedef struct {
         u16  distant;
         u8     group;
         u8     flags;
-        u8    uv_off;
+        u16   uv_off;
 } face;
 
 typedef struct {
