@@ -1,6 +1,33 @@
 [[3O|3O 3D Object Model Format Reference]] CAR [[Home]]
 
 ```c
+#pragma pack(push,1)
+typedef struct {
+        u16    vi[4];
+        u16 uv[4][2];
+        u16     next;
+        u16  distant;
+        u8     group;
+        u8     flags;
+        u16   uv_off;
+} face;
+
+typedef struct {
+union
+{ 
+        struct { i16 x,y,z; };
+        i16 xyz[3];
+};
+} i16x3;
+ 
+typedef struct {
+union   
+{
+        struct { i16 x,y; };
+        i16 xy[2];
+};
+} i16x2;
+
 typedef struct {
 	struct animap {
 		u16 model[20];
