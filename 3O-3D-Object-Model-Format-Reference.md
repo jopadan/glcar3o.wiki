@@ -1,4 +1,5 @@
 ```c
+#pragma pack(push,1)
 typedef struct {
 union
 {
@@ -15,7 +16,6 @@ union
 };
 } i16x2;
 
-#pragma pack(push,1)
 typedef struct {
     u16    vi[4];
     u16 uv[4][2];
