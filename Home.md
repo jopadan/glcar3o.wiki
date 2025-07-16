@@ -8,6 +8,29 @@ enum format
         CHASM_FORMAT_CAR  = CHASM_FORMAT_3O + 1 << 1,
 };
 
+enum format csm_model_format(const u8* buf, size_t len) 
+{                       
+        size_t       hdr_len = sizeof(c3o_header); 
+        const size_t car_len = sizeof(car_header) - hdr_len;
+        size_t            tw = 64;      
+        c3o_header*      c3o = (c3o_header*)buf;
+        car_header*      car = (car_header*)buf;
+                        
+        if(buf != NULL && len > 0)
+        {       
+                if(hdr_len + c3o->th * tw == len)
+                        return CHASM_FORMAT_3O;
+        
+                hdr_len += car_len;
+                tw       = csm_model_car_frame_count(car);
+                tw      += csm_model_car_sfx_len(car);
+
+                if(hdr_len + car->th + tw == len)
+                        return CHASM_FORMAT_CAR;
+        }
+        return CHASM_FORMAT_NONE;
+}
+
 typedef struct anim_info
 {
         size_t start;
@@ -39,29 +62,6 @@ typedef struct model
         size_t   anim_current;
         size_t anim_frame_idx;
 } model;
-
-enum format csm_model_format(const u8* buf, size_t len) 
-{                       
-        size_t       hdr_len = sizeof(c3o_header); 
-        const size_t car_len = sizeof(car_header) - hdr_len;
-        size_t            tw = 64;      
-        c3o_header*      c3o = (c3o_header*)buf;
-        car_header*      car = (car_header*)buf;
-                        
-        if(buf != NULL && len > 0)
-        {       
-                if(hdr_len + c3o->th * tw == len)
-                        return CHASM_FORMAT_3O;
-        
-                hdr_len += car_len;
-                tw       = csm_model_car_frame_count(car);
-                tw      += csm_model_car_sfx_len(car);
-
-                if(hdr_len + car->th + tw == len)
-                        return CHASM_FORMAT_CAR;
-        }
-        return CHASM_FORMAT_NONE;
-}
 
 size_t acc(u16* src, size_t cnt, size_t init)
 {
