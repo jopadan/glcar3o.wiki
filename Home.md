@@ -1,6 +1,22 @@
 [[3O]] [[CAR]] Home
 
 ```c
+typedef   int8_t  i8;
+typedef  uint8_t  u8;
+typedef  int16_t i16;
+typedef uint16_t u16;
+typedef  int32_t i32;
+typedef uint32_t u32;
+typedef float    f32;
+
+typedef i16 __attribute__((vector_size(sizeof(i16  ) * 4))) i16x4;
+typedef u16 __attribute__((vector_size(sizeof(u16  ) * 4))) u16x4;
+typedef i16 __attribute__((vector_size(sizeof(i16  ) * 2))) i16x2;
+typedef u16 __attribute__((vector_size(sizeof(u16  ) * 2))) u16x2;
+
+typedef i16x4 i16ax3;
+typedef i16 i16x3[3];
+
 enum format
 {
         CHASM_FORMAT_NONE = 0 << 0,
