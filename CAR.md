@@ -23,16 +23,16 @@ typedef struct {
 
 case CHASM_FORMAT_CAR:
 {
-        dst.car         = (car_header*)dst.data;
-        dst.c3o         = (c3o_header*)dst.data + sizeof(car_header) - sizeof(c3o_header);
-        dst.tw          = 64;
-        dst.th          = dst.car->th / dst.tw;
-        dst.tdim        = dst.th * dst.tw;
-        dst.tdata       = dst.data + sizeof(car_header);
-        dst.pal         = settings.pal;
-        dst.trgba       = tpal2rgba(dst.tdata, dst.tdim, dst.pal);
-        dst.anim_frames = (i16x3*)(dst.tdata + dst.tdim);
-        dst.anim_count  = csm_model_car_anim_count(&dst);
-        break;
+	dst.car         = (car_header*)dst.data;
+	dst.c3o         = (c3o_header*)dst.data + sizeof(car_header) - sizeof(c3o_header);
+	dst.tw          = 64;	
+	dst.th          = dst.car->th / dst.tw;
+	dst.tdim        = dst.th * dst.tw;
+	dst.tdata       = dst.data + sizeof(car_header);
+	dst.pal         = settings.pal;
+	dst.trgba       = tpal2rgba(dst.tdata, dst.tdim, dst.pal);
+	dst.anim_frames = (i16x3*)(dst.tdata + dst.tdim);
+	dst.anim_count  = csm_model_car_anim_count(&dst);
+	break;
 }
 ```
