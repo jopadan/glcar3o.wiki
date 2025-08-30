@@ -19,7 +19,7 @@ typedef struct {
         struct count { u16         verts; u16     faces;                               } count;
         struct       { u16            th;                                              };
 } car_header;
-#pragma pack(pop,1)
+#pragma pack(pop)
 
 case CHASM_FORMAT_CAR:
 {
